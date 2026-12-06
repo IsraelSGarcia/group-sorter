@@ -26,6 +26,10 @@ class GroupSorterHandler(http.server.SimpleHTTPRequestHandler):
         # Suppress logging in background/windowless execution
         pass
 
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
+        super().end_headers()
+
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
         if parsed.path == "/api/groups":
@@ -142,7 +146,8 @@ def main():
         req = urllib.request.Request(f"http://{HOST}:{PORT}/api/heartbeat", method="POST")
         with urllib.request.urlopen(req, timeout=0.8) as resp:
             if resp.status == 200:
-                webbrowser.open(f"http://{HOST}:{PORT}/")
+                v = int(os.path.getmtime(os.path.join(BASE_DIR, "index.html")))
+                webbrowser.open(f"http://{HOST}:{PORT}/?v={v}")
                 sys.exit(0)
     except Exception:
         pass
@@ -165,7 +170,8 @@ def main():
     t = threading.Thread(target=watchdog, args=(server,), daemon=True)
     t.start()
 
-    webbrowser.open(f"http://{HOST}:{active_port}/")
+    v = int(os.path.getmtime(os.path.join(BASE_DIR, "index.html")))
+    webbrowser.open(f"http://{HOST}:{active_port}/?v={v}")
     server.serve_forever()
 
 if __name__ == "__main__":

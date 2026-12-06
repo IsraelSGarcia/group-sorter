@@ -516,6 +516,185 @@
         }
 
         #fileInput { display: none; }
+        /* Raw Text Template & Display */
+        .template-bar {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 10px 14px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .template-input-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .template-input-row label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+        .template-input-row input {
+            flex: 1;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 13px;
+            background: var(--bg-color);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 6px 10px;
+        }
+        .template-input-row input:focus {
+            border-color: var(--accent);
+        }
+        .template-chips {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+        .template-chip {
+            background: #2b2b2b;
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            border-radius: 3px;
+            padding: 2px 7px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 11px;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .template-chip:hover {
+            background: #353535;
+            border-color: var(--accent);
+        }
+
+        .raw-list {
+            display: flex;
+            flex-direction: column;
+        }
+        .raw-row {
+            display: flex;
+            align-items: stretch;
+        }
+        .raw-line {
+            flex: 1;
+            min-width: 0;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            padding: 4px 12px;
+            border-left: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            white-space: pre-wrap;
+            word-break: break-word;
+            user-select: text;
+        }
+        .raw-row:first-child .raw-line {
+            border-top: 1px solid var(--border);
+            border-top-left-radius: 6px;
+            border-top-right-radius: 6px;
+        }
+        .raw-row:last-child .raw-line {
+            border-bottom: 1px solid var(--border);
+            border-bottom-left-radius: 6px;
+            border-bottom-right-radius: 6px;
+        }
+        .raw-line.even {
+            background-color: #1c1c1c;
+        }
+        .raw-line.odd {
+            background-color: #252525;
+        }
+        .raw-line.group-line {
+            font-weight: 600;
+            color: #d8e6ff;
+            cursor: pointer;
+        }
+        .raw-line.group-line:hover {
+            color: var(--accent-hover);
+        }
+        .raw-row-actions {
+            width: 110px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 6px;
+            padding-left: 10px;
+        }
+        .raw-action-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: color 0.15s, border-color 0.15s, background 0.15s;
+        }
+        .raw-action-btn:hover {
+            color: var(--text-primary);
+            background: #2b2b2b;
+            border-color: var(--border);
+        }
+        .raw-action-btn.del:hover {
+            color: var(--danger);
+            border-color: var(--danger);
+        }
+
+        /* Filter Rules */
+        .filter-bar {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            border-top: 1px solid var(--border);
+            padding-top: 8px;
+        }
+        .filter-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+        .filter-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .filter-select, .filter-input {
+            background: var(--bg-color);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 4px 8px;
+            font-size: 12px;
+        }
+        .filter-input {
+            flex: 1;
+            min-width: 120px;
+        }
+        .filter-remove-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+        .filter-remove-btn:hover {
+            color: var(--danger);
+            border-color: var(--danger);
+        }
     </style>
 </head>
 <body>
@@ -612,6 +791,23 @@
                 </div>
                 <button class="secondary small-action-btn" onclick="expandAllGroups()" title="Expand All Groups">Expand All</button>
                 <button class="secondary small-action-btn" onclick="collapseAllGroups()" title="Collapse All Groups">Collapse All</button>
+            </div>
+        </div>
+        <div class="template-bar">
+            <div class="template-input-row">
+                <label for="templateInput">Template:</label>
+                <input type="text" id="templateInput" placeholder="e.g. {name} - {Category}" oninput="handleTemplateChange(this.value)" autocomplete="off">
+                <label style="display:flex; align-items:center; gap:5px; cursor:pointer; font-size:12px; color:var(--text-secondary); white-space:nowrap;" title="Align template columns vertically">
+                    <input type="checkbox" id="alignColumnsToggle" onchange="toggleAlignColumns(this.checked)" style="cursor:pointer;">
+                    Align
+                </label>
+                <button class="secondary small-action-btn" onclick="copyRawText()" title="Copy raw text to clipboard">Copy Text</button>
+            </div>
+            <div class="template-chips" id="templateChips"></div>
+            <div class="template-input-row" style="border-top: 1px solid var(--border); padding-top: 8px;">
+                <label for="filterExprInput">Filter:</label>
+                <input type="text" id="filterExprInput" placeholder='e.g. Rating >= 9.5 && Gender == "Male" (supports &&, ||, !, (), contains, ==, !=, >=, <=, >, <)' oninput="handleFilterExprChange(this.value)" autocomplete="off">
+                <span id="filterExprError" style="color: var(--danger); font-size: 11px; display: none; white-space: nowrap;"></span>
             </div>
         </div>
         <div id="treeRoot"></div>
@@ -1094,19 +1290,381 @@
         }
 
         function expandAllGroups() {
-            document.querySelectorAll('.group-label.collapsed').forEach(el => el.classList.remove('collapsed'));
-            document.querySelectorAll('.group-content.collapsed').forEach(el => el.classList.remove('collapsed'));
+            collapsedGroups.clear();
+            renderTree();
         }
 
         function collapseAllGroups() {
-            document.querySelectorAll('.group-label').forEach(el => el.classList.add('collapsed'));
-            document.querySelectorAll('.group-content').forEach(el => el.classList.add('collapsed'));
+            const activeKeys = groupConfigs.filter(g => g.active).map(g => g.name);
+            const hierarchy = buildHierarchy(items, activeKeys);
+            function collectPaths(nodes, prefix) {
+                nodes.forEach(node => {
+                    if (node.type === 'group') {
+                        const path = prefix ? `${prefix}/${node.name}` : node.name;
+                        collapsedGroups.add(path);
+                        if (node.children) collectPaths(node.children, path);
+                    }
+                });
+            }
+            collectPaths(hierarchy, '');
+            renderTree();
+        }
+
+        let rawTemplate = localStorage.getItem('groupSorter_rawTemplate') || '{name}';
+        let alignColumns = localStorage.getItem('groupSorter_alignColumns') !== 'false';
+        let filterExpr = localStorage.getItem('groupSorter_filterExpr') || '';
+        let compiledFilterFn = null;
+        let filterParseError = '';
+        const collapsedGroups = new Set();
+
+        function handleFilterExprChange(val) {
+            filterExpr = val;
+            localStorage.setItem('groupSorter_filterExpr', filterExpr);
+            compileFilterExpression(filterExpr);
+            renderTree();
+        }
+
+        function compileFilterExpression(expr) {
+            const trimmed = (expr || '').trim();
+            if (!trimmed) {
+                compiledFilterFn = null;
+                filterParseError = '';
+                return;
+            }
+            try {
+                const tokens = tokenizeFilter(trimmed);
+                let pos = 0;
+
+                function peek() { return tokens[pos]; }
+                function consume() { return tokens[pos++]; }
+
+                function parseOr() {
+                    let left = parseAnd();
+                    while (peek() && (peek().type === 'OR')) {
+                        consume();
+                        const right = parseAnd();
+                        const l = left, r = right;
+                        left = item => l(item) || r(item);
+                    }
+                    return left;
+                }
+
+                function parseAnd() {
+                    let left = parseNot();
+                    while (peek() && (peek().type === 'AND')) {
+                        consume();
+                        const right = parseNot();
+                        const l = left, r = right;
+                        left = item => l(item) && r(item);
+                    }
+                    return left;
+                }
+
+                function parseNot() {
+                    if (peek() && peek().type === 'NOT') {
+                        consume();
+                        const inner = parseNot();
+                        return item => !inner(item);
+                    }
+                    return parsePrimary();
+                }
+
+                function parsePrimary() {
+                    const tok = peek();
+                    if (!tok) throw new Error('Unexpected end of expression');
+                    if (tok.type === 'LPAREN') {
+                        consume();
+                        const inner = parseOr();
+                        if (!peek() || peek().type !== 'RPAREN') throw new Error('Missing )');
+                        consume();
+                        return inner;
+                    }
+                    return parseComparison();
+                }
+
+                function parseComparison() {
+                    const fieldTok = consume();
+                    if (!fieldTok || (fieldTok.type !== 'IDENT' && fieldTok.type !== 'STRING')) {
+                        throw new Error('Expected field name');
+                    }
+                    const field = fieldTok.value;
+                    const opTok = consume();
+                    if (!opTok || opTok.type !== 'OP') {
+                        throw new Error(`Expected operator after "${field}"`);
+                    }
+                    const op = opTok.value;
+                    if (op === 'empty' || op === 'not_empty') {
+                        return item => evaluateFilterRule(item, { field, op, value: '' });
+                    }
+                    const valTok = consume();
+                    if (!valTok || (valTok.type !== 'IDENT' && valTok.type !== 'STRING' && valTok.type !== 'NUMBER')) {
+                        throw new Error(`Expected value after "${op}"`);
+                    }
+                    const value = valTok.value;
+                    return item => evaluateFilterRule(item, { field, op, value });
+                }
+
+                const fn = parseOr();
+                if (pos < tokens.length) {
+                    throw new Error(`Unexpected token "${tokens[pos].value}"`);
+                }
+                compiledFilterFn = fn;
+                filterParseError = '';
+            } catch (err) {
+                compiledFilterFn = null;
+                filterParseError = err.message || 'Invalid filter';
+            }
+        }
+
+        function tokenizeFilter(str) {
+            const tokens = [];
+            let i = 0;
+            while (i < str.length) {
+                if (/\s/.test(str[i])) { i++; continue; }
+                if (str[i] === '(') { tokens.push({ type: 'LPAREN', value: '(' }); i++; continue; }
+                if (str[i] === ')') { tokens.push({ type: 'RPAREN', value: ')' }); i++; continue; }
+                if (str.slice(i, i + 2) === '&&') { tokens.push({ type: 'AND', value: '&&' }); i += 2; continue; }
+                if (str.slice(i, i + 2) === '||') { tokens.push({ type: 'OR', value: '||' }); i += 2; continue; }
+                if (str.slice(i, i + 2) === '==') { tokens.push({ type: 'OP', value: 'equals' }); i += 2; continue; }
+                if (str.slice(i, i + 2) === '!=') { tokens.push({ type: 'OP', value: 'not_equals' }); i += 2; continue; }
+                if (str.slice(i, i + 2) === '>=') { tokens.push({ type: 'OP', value: 'gte' }); i += 2; continue; }
+                if (str.slice(i, i + 2) === '<=') { tokens.push({ type: 'OP', value: 'lte' }); i += 2; continue; }
+                if (str[i] === '=') { tokens.push({ type: 'OP', value: 'equals' }); i++; continue; }
+                if (str[i] === '>') { tokens.push({ type: 'OP', value: 'gt' }); i++; continue; }
+                if (str[i] === '<') { tokens.push({ type: 'OP', value: 'lt' }); i++; continue; }
+                if (str[i] === '!') { tokens.push({ type: 'NOT', value: '!' }); i++; continue; }
+
+                if (str[i] === '"' || str[i] === "'") {
+                    const quote = str[i++];
+                    let val = '';
+                    while (i < str.length && str[i] !== quote) {
+                        val += str[i++];
+                    }
+                    if (i >= str.length) throw new Error('Unterminated string');
+                    i++; // closing quote
+                    tokens.push({ type: 'STRING', value: val });
+                    continue;
+                }
+
+                let word = '';
+                while (i < str.length && !/[\s()&|=!<>]/.test(str[i])) {
+                    word += str[i++];
+                }
+                const lower = word.toLowerCase();
+                if (lower === 'and') { tokens.push({ type: 'AND', value: 'AND' }); continue; }
+                if (lower === 'or') { tokens.push({ type: 'OR', value: 'OR' }); continue; }
+                if (lower === 'not') {
+                    // Check for "not contains"
+                    const rest = str.slice(i).trimStart().toLowerCase();
+                    if (rest.startsWith('contains')) {
+                        i = str.indexOf('contains', i) + 8;
+                        tokens.push({ type: 'OP', value: 'not_contains' });
+                        continue;
+                    }
+                    tokens.push({ type: 'NOT', value: 'NOT' });
+                    continue;
+                }
+                if (lower === 'contains') { tokens.push({ type: 'OP', value: 'contains' }); continue; }
+                if (lower === 'is') {
+                    const rest = str.slice(i).trimStart().toLowerCase();
+                    if (rest.startsWith('not empty')) {
+                        i = str.indexOf('empty', i) + 5;
+                        tokens.push({ type: 'OP', value: 'not_empty' });
+                        continue;
+                    }
+                    if (rest.startsWith('empty')) {
+                        i = str.indexOf('empty', i) + 5;
+                        tokens.push({ type: 'OP', value: 'empty' });
+                        continue;
+                    }
+                }
+                if (/^-?\d+(\.\d+)?$/.test(word)) {
+                    tokens.push({ type: 'NUMBER', value: word });
+                } else {
+                    tokens.push({ type: 'IDENT', value: word });
+                }
+            }
+            return tokens;
+        }
+
+        function evaluateFilterRule(item, rule) {
+            const rawVal = resolveTemplateValue(item, rule.field);
+            const isUnspec = !rawVal || rawVal === 'Unspecified';
+            const valLower = isUnspec ? '' : rawVal.toLowerCase();
+            const targetLower = String(rule.value || '').trim().toLowerCase();
+
+            switch (rule.op) {
+                case 'empty': return isUnspec;
+                case 'not_empty': return !isUnspec;
+                case 'equals': return targetLower === '' ? true : valLower === targetLower;
+                case 'not_equals': return targetLower === '' ? true : valLower !== targetLower;
+                case 'contains': return targetLower === '' ? true : valLower.includes(targetLower);
+                case 'not_contains': return targetLower === '' ? true : !valLower.includes(targetLower);
+                case 'gte':
+                case 'lte':
+                case 'gt':
+                case 'lt': {
+                    if (targetLower === '') return true;
+                    const numVal = parseFloat(rawVal);
+                    const numTarget = parseFloat(targetLower);
+                    if (Number.isNaN(numVal) || Number.isNaN(numTarget)) return false;
+                    if (rule.op === 'gte') return numVal >= numTarget;
+                    if (rule.op === 'lte') return numVal <= numTarget;
+                    if (rule.op === 'gt') return numVal > numTarget;
+                    return numVal < numTarget;
+                }
+                default: return true;
+            }
+        }
+
+        compileFilterExpression(filterExpr);
+
+        function initTemplateUI() {
+            const input = document.getElementById('templateInput');
+            if (input && input.value !== rawTemplate) {
+                input.value = rawTemplate;
+            }
+            const alignToggle = document.getElementById('alignColumnsToggle');
+            if (alignToggle) {
+                alignToggle.checked = alignColumns;
+            }
+            const filterInput = document.getElementById('filterExprInput');
+            if (filterInput && filterInput.value !== filterExpr) {
+                filterInput.value = filterExpr;
+            }
+            const filterErrEl = document.getElementById('filterExprError');
+            if (filterErrEl) {
+                filterErrEl.textContent = filterParseError;
+                filterErrEl.style.display = filterParseError ? 'inline' : 'none';
+            }
+            renderTemplateChips();
+        }
+
+        function toggleAlignColumns(checked) {
+            alignColumns = checked;
+            localStorage.setItem('groupSorter_alignColumns', String(alignColumns));
+            renderTree();
+        }
+
+        function handleTemplateChange(val) {
+            rawTemplate = val;
+            localStorage.setItem('groupSorter_rawTemplate', rawTemplate);
+            renderTree();
+        }
+
+        function insertTemplateToken(token) {
+            const input = document.getElementById('templateInput');
+            if (!input) return;
+            const start = input.selectionStart ?? input.value.length;
+            const end = input.selectionEnd ?? input.value.length;
+            const before = input.value.slice(0, start);
+            const after = input.value.slice(end);
+            const needsSpace = before.length > 0 && !before.endsWith(' ') && !before.endsWith('{');
+            const insertion = (needsSpace ? ' ' : '') + token;
+            input.value = before + insertion + after;
+            const newPos = start + insertion.length;
+            input.setSelectionRange(newPos, newPos);
+            input.focus();
+            handleTemplateChange(input.value);
+        }
+
+        function renderTemplateChips() {
+            const container = document.getElementById('templateChips');
+            if (!container) return;
+            const tokens = ['{name}', '{created}', '{modified}'];
+            groupConfigs.forEach(g => {
+                if (g.name && !tokens.includes(`{${g.name}}`)) {
+                    tokens.push(`{${g.name}}`);
+                }
+            });
+            container.innerHTML = '<span>Placeholders:</span>' + tokens.map(t =>
+                `<button type="button" class="template-chip" onclick="insertTemplateToken('${escapeHtml(t)}')">${escapeHtml(t)}</button>`
+            ).join('');
+        }
+
+        function resolveTemplateValue(item, rawKey) {
+            const key = rawKey.trim();
+            const lower = key.toLowerCase();
+            if (lower === 'name') return item.name || item.Name || '';
+            if (lower === 'created') return formatDate(item.createdAt || item._createdAt || item._created);
+            if (lower === 'modified') return formatDate(item.updatedAt || item._updatedAt || item._modified || item.createdAt || item._createdAt || item._created);
+
+            let val;
+            if (item.attributes && item.attributes[key] !== undefined && item.attributes[key] !== null) {
+                val = item.attributes[key];
+            } else if (item[key] !== undefined && item[key] !== null) {
+                val = item[key];
+            } else if (item.attributes) {
+                const matchedKey = Object.keys(item.attributes).find(k => k.toLowerCase() === lower);
+                if (matchedKey !== undefined) val = item.attributes[matchedKey];
+            }
+
+            const strVal = val !== undefined && val !== null ? String(val).trim() : '';
+            return strVal || 'Unspecified';
+        }
+
+        function computeColumnWidths(nodes, template, autoExpand) {
+            const tpl = template || '{name}';
+            const tokens = [];
+            tpl.replace(/\{([^}]+)\}/g, (_, rawKey) => {
+                tokens.push(rawKey);
+                return '';
+            });
+            if (tokens.length <= 1) return null;
+
+            const widths = new Array(tokens.length).fill(0);
+
+            function walk(nodeList, depth, pathPrefix) {
+                nodeList.forEach(node => {
+                    if (node.type === 'group') {
+                        const groupPath = pathPrefix ? `${pathPrefix}/${node.name}` : node.name;
+                        const isCollapsed = !autoExpand && collapsedGroups.has(groupPath);
+                        if (!isCollapsed && node.children) {
+                            walk(node.children, depth + 1, groupPath);
+                        }
+                    } else {
+                        const indentLen = depth * 2;
+                        tokens.forEach((tok, idx) => {
+                            const valLen = resolveTemplateValue(node, tok).length;
+                            const totalLen = idx === 0 ? indentLen + valLen : valLen;
+                            if (totalLen > widths[idx]) widths[idx] = totalLen;
+                        });
+                    }
+                });
+            }
+
+            walk(nodes, 0, '');
+            return widths;
+        }
+
+        function formatItemWithTemplate(item, template, colWidths = null, indentLen = 0) {
+            const tpl = template || '{name}';
+            let tokenIdx = 0;
+            const totalTokens = (tpl.match(/\{([^}]+)\}/g) || []).length;
+
+            return tpl.replace(/\{([^}]+)\}/g, (match, rawKey) => {
+                const val = resolveTemplateValue(item, rawKey);
+                const idx = tokenIdx++;
+                if (colWidths && idx < totalTokens - 1) {
+                    const targetWidth = idx === 0 ? Math.max(0, colWidths[idx] - indentLen) : colWidths[idx];
+                    return val.padEnd(targetWidth, ' ');
+                }
+                return val;
+            });
+        }
+
+        function copyRawText() {
+            const lines = Array.from(document.querySelectorAll('#treeRoot .raw-line')).map(el => el.textContent);
+            const text = lines.join('\n');
+            if (!text) return;
+            navigator.clipboard.writeText(text).catch(() => {});
         }
 
         function renderTree() {
             const root = document.getElementById('treeRoot');
             root.innerHTML = '';
-            
+
+            initTemplateUI();
             updateSortUI();
 
             const countBadge = document.getElementById('itemCountHeader');
@@ -1120,8 +1678,18 @@
             }
 
             let displayItems = items;
+            if (compiledFilterFn) {
+                displayItems = displayItems.filter(compiledFilterFn);
+                if (countBadge) {
+                    countBadge.textContent = `(${displayItems.length} of ${items.length} items)`;
+                }
+                if (displayItems.length === 0 && !searchQuery) {
+                    root.innerHTML = '<div class="empty-state">No items match the active filter.</div>';
+                    return;
+                }
+            }
             if (searchQuery) {
-                displayItems = items.filter(item => {
+                displayItems = displayItems.filter(item => {
                     const itemName = item.name || item.Name || '';
                     if (itemName.toLowerCase().includes(searchQuery)) return true;
                     if (item.attributes) {
@@ -1156,92 +1724,71 @@
         }
 
         function createListElement(nodes, autoExpand = false) {
-            const ul = document.createElement('ul');
+            const container = document.createElement('div');
+            container.className = 'raw-list';
+            const colWidths = alignColumns ? computeColumnWidths(nodes, rawTemplate, autoExpand) : null;
+            let lineIndex = 0;
 
-            nodes.forEach(node => {
-                const li = document.createElement('li');
-                
-                if (node.type === 'group') {
-                    // Group Row
-                    const label = document.createElement('div');
-                    label.className = 'group-label';
-                    label.innerHTML = `${escapeHtml(node.name)} <span class="count-badge">${countItems(node)}</span>`;
-                    
-                    label.onclick = function() {
-                        this.classList.toggle('collapsed');
-                        const content = this.nextElementSibling;
-                        if (content) content.classList.toggle('collapsed');
-                    };
+            function appendNodes(nodeList, depth, pathPrefix) {
+                nodeList.forEach(node => {
+                    const indent = '  '.repeat(depth);
+                    const row = document.createElement('div');
+                    row.className = 'raw-row';
 
-                    li.appendChild(label);
+                    const line = document.createElement('div');
+                    line.className = `raw-line ${lineIndex % 2 === 0 ? 'even' : 'odd'}`;
+                    lineIndex++;
 
-                    const childrenContainer = document.createElement('div');
-                    childrenContainer.className = 'group-content';
-                    childrenContainer.appendChild(createListElement(node.children, autoExpand));
-                    li.appendChild(childrenContainer);
-
-                } else {
-                    // Item Row
-                    li.className = 'item-node';
-                    
-                    const nameSpan = document.createElement('div');
-                    nameSpan.className = 'item-name';
-                    nameSpan.textContent = node.name || node.Name || '';
-                    
-                    const metaDiv = document.createElement('div');
-                    metaDiv.className = 'item-meta';
-                    
-                    const createdDate = formatDate(node.createdAt || node._createdAt || node._created);
-                    const modifiedDate = formatDate(node.updatedAt || node._updatedAt || node._modified || node.createdAt || node._createdAt || node._created);
-                    
-                    let categoryTagHtml = '';
-                    if (!SYSTEM_KEYS.includes(currentSort)) {
-                        const rawVal = (node.attributes && node.attributes[currentSort] !== undefined && node.attributes[currentSort] !== null)
-                            ? String(node.attributes[currentSort]).trim()
-                            : (node[currentSort] !== undefined && node[currentSort] !== null ? String(node[currentSort]).trim() : "");
-                        const isUnspec = !rawVal || rawVal.toLowerCase() === "unspecified";
-                        const displayVal = isUnspec ? "Unspecified" : rawVal;
-                        const pillClass = isUnspec ? "category-pill unspecified" : "category-pill";
-                        categoryTagHtml = `<span class="${pillClass}" title="${escapeHtml(currentSort)}: ${escapeHtml(displayVal)}">${escapeHtml(displayVal)}</span>`;
-                    }
-
-                    metaDiv.innerHTML = `
-                        ${categoryTagHtml}
-                        <div class="date-line" title="Created: ${createdDate} | Modified: ${modifiedDate}">
-                            <span style="opacity:0.5">C:</span> ${createdDate}
-                            <span style="opacity:0.5; margin-left:6px;">M:</span> ${modifiedDate}
-                        </div>
-                    `;
-                    
-                    // Hidden actions (absolute)
                     const actionsDiv = document.createElement('div');
-                    actionsDiv.className = 'item-actions';
-                    
-                    const editBtn = document.createElement('button');
-                    editBtn.className = 'action-btn';
-                    editBtn.textContent = 'Edit';
-                    editBtn.onclick = () => openEditModal(node);
-                    
-                    const sep = document.createElement('span');
-                    sep.style.color = '#444';
-                    sep.textContent = ' | ';
+                    actionsDiv.className = 'raw-row-actions';
 
-                    const delBtn = document.createElement('button');
-                    delBtn.className = 'action-btn del';
-                    delBtn.textContent = 'Delete';
-                    delBtn.onclick = () => deleteItem(node);
+                    if (node.type === 'group') {
+                        const groupPath = pathPrefix ? `${pathPrefix}/${node.name}` : node.name;
+                        const isCollapsed = !autoExpand && collapsedGroups.has(groupPath);
+                        const marker = isCollapsed ? '[+]' : '[-]';
+                        line.classList.add('group-line');
+                        line.textContent = `${indent}${marker} ${node.name} (${countItems(node)})`;
+                        line.onclick = () => {
+                            if (collapsedGroups.has(groupPath)) {
+                                collapsedGroups.delete(groupPath);
+                            } else {
+                                collapsedGroups.add(groupPath);
+                            }
+                            renderTree();
+                        };
 
-                    actionsDiv.appendChild(editBtn);
-                    actionsDiv.appendChild(sep);
-                    actionsDiv.appendChild(delBtn);
+                        row.appendChild(line);
+                        row.appendChild(actionsDiv);
+                        container.appendChild(row);
 
-                    li.appendChild(nameSpan);
-                    li.appendChild(metaDiv);
-                    li.appendChild(actionsDiv); // Actions now outside meta, inside item-node (relative parent)
-                }
-                ul.appendChild(li);
-            });
-            return ul;
+                        if (!isCollapsed) {
+                            appendNodes(node.children, depth + 1, groupPath);
+                        }
+                    } else {
+                        line.textContent = `${indent}${formatItemWithTemplate(node, rawTemplate, colWidths, indent.length)}`;
+
+                        const editBtn = document.createElement('button');
+                        editBtn.className = 'raw-action-btn';
+                        editBtn.textContent = 'Edit';
+                        editBtn.onclick = () => openEditModal(node);
+
+                        const delBtn = document.createElement('button');
+                        delBtn.className = 'raw-action-btn del';
+                        delBtn.textContent = 'Delete';
+                        delBtn.onclick = () => deleteItem(node);
+
+                        actionsDiv.appendChild(editBtn);
+                        actionsDiv.appendChild(delBtn);
+
+                        row.appendChild(line);
+                        row.appendChild(actionsDiv);
+                        container.appendChild(row);
+                    }
+                });
+            }
+
+            appendNodes(nodes, 0, '');
+            return container;
         }
 
         function countItems(node) {
